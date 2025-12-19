@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useRef } from 'react';
-import { PenTool, DollarSign, ShieldCheck, Smartphone, Search, Users, Check, ArrowRight } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import { PenTool, DollarSign, ShieldCheck, Smartphone, Search, Users, Check, ArrowRight, Sparkles, PartyPopper } from 'lucide-react';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { useTheme } from './ThemeContext';
 
 const WhyChooseUs: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const processRef = useRef<HTMLDivElement>(null);
   const { isDark } = useTheme();
+  const [showCelebration, setShowCelebration] = useState(false);
   
   // Scroll progress for the process section specifically
   const { scrollYProgress } = useScroll({
@@ -16,40 +17,60 @@ const WhyChooseUs: React.FC = () => {
     offset: ["start center", "end center"]
   });
 
+  // Track scroll progress and trigger celebration at the end
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    // Show celebration only when near the end of process section (between 0.85 and 0.98)
+    if (latest > 0.85 && latest < 0.98 && !showCelebration) {
+      setShowCelebration(true);
+    } else if (latest < 0.8 || latest >= 0.98) {
+      setShowCelebration(false);
+    }
+  });
+
   // Ball vertical position - moves down as you scroll
-  const ballY = useTransform(scrollYProgress, [0, 1], ['5%', '90%']);
+  const ballY = useTransform(scrollYProgress, [0, 1], ['3%', '95%']);
   
-  // Ball horizontal position - oscillates left to right
+  // Ball horizontal position - oscillates left to right for 7 steps
   const ballX = useTransform(
     scrollYProgress, 
-    [0, 0.2, 0.4, 0.6, 0.8, 1], 
-    ['10%', '90%', '10%', '90%', '10%', '90%']
+    [0, 0.14, 0.28, 0.42, 0.56, 0.70, 0.85, 1], 
+    ['10%', '90%', '10%', '90%', '10%', '90%', '10%', '90%']
   );
 
   const processSteps = [
     {
       number: "1",
-      weAction: "submit sitemap + wireframe",
-      youAction: "approve sitemap + wireframe",
+      weAction: "receive your inquiry",
+      youAction: "reach out to us",
     },
     {
       number: "2", 
-      weAction: "design homepage",
-      youAction: "review + feedback",
+      weAction: "schedule a meeting",
+      youAction: "pick a date & time",
     },
     {
       number: "3",
-      weAction: "revise + design inner pages",
-      youAction: "approve design",
+      weAction: "discuss your vision",
+      youAction: "share your ideas",
     },
     {
       number: "4",
-      weAction: "develop website",
-      youAction: "review website",
+      weAction: "build your website",
+      youAction: "sit back & relax",
     },
     {
       number: "5",
-      weAction: "launch!",
+      weAction: "show you the website",
+      youAction: "request any changes",
+    },
+    {
+      number: "6",
+      weAction: "make revisions",
+      youAction: "approve final design",
+    },
+    {
+      number: "7",
+      weAction: "launch your site!",
       youAction: "celebrate 🎉",
     }
   ];
@@ -96,7 +117,7 @@ const WhyChooseUs: React.FC = () => {
   return (
     <section ref={containerRef} className={`py-24 md:py-32 overflow-hidden relative transition-colors duration-300 ${
       isDark ? 'bg-[#0a0a0f]' : 'bg-white'
-    }`} id="why-us">
+    }`}>
       {/* Background Gradient */}
       <div className={`absolute inset-0 ${
         isDark 
@@ -138,7 +159,7 @@ const WhyChooseUs: React.FC = () => {
       
       <div className="container mx-auto px-6 relative z-10">
         {/* Our Process Section */}
-        <div className="mb-32">
+        <div id="our-process" className="mb-32 scroll-mt-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -196,7 +217,7 @@ const WhyChooseUs: React.FC = () => {
             </div>
 
             {/* Tic-Tac-Toe Grid with Bouncing Ball */}
-            <div className="relative min-h-[500px] md:min-h-[600px]">
+            <div className="relative min-h-[700px] md:min-h-[850px]">
               {/* The bouncing ball that follows scroll */}
               <motion.div
                 className="absolute w-8 h-8 md:w-10 md:h-10 rounded-full bg-noven-blue z-20 shadow-lg shadow-noven-blue/50 pointer-events-none"
@@ -211,7 +232,7 @@ const WhyChooseUs: React.FC = () => {
               {/* Zigzag dashed path */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100">
                 <path
-                  d="M 10 10 L 90 26 L 10 42 L 90 58 L 10 74 L 90 90"
+                  d="M 10 7 L 90 20 L 10 33 L 90 46 L 10 59 L 90 72 L 10 85 L 90 95"
                   fill="none"
                   stroke={isDark ? "rgba(67, 155, 214, 0.3)" : "rgba(67, 155, 214, 0.25)"}
                   strokeWidth="0.5"
@@ -222,7 +243,8 @@ const WhyChooseUs: React.FC = () => {
               {/* Process Steps */}
               {processSteps.map((step, index) => {
                 const isClientSide = index % 2 === 0; // Alternates: YOU (left), WE (right)
-                const topPosition = `${10 + index * 16}%`; // Spread steps vertically
+                const topPosition = `${5 + index * 13}%`; // Spread steps vertically for 7 steps
+                const isLastStep = index === processSteps.length - 1;
                 
                 return (
                   <motion.div
@@ -277,12 +299,66 @@ const WhyChooseUs: React.FC = () => {
               <div className={`absolute left-1/2 top-0 bottom-0 w-px transform -translate-x-1/2 ${
                 isDark ? 'bg-white/10' : 'bg-gray-200'
               }`} />
+
+              {/* Celebration Popup */}
+              {showCelebration && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.5, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.5 }}
+                  className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none"
+                >
+                  <div className={`relative px-8 py-6 rounded-3xl shadow-2xl ${
+                    isDark ? 'bg-[#1a1a2e] border border-white/10' : 'bg-white border border-gray-100'
+                  }`}>
+                    {/* Confetti particles */}
+                    {[...Array(12)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 1, x: 0, y: 0 }}
+                        animate={{ 
+                          opacity: 0, 
+                          x: (Math.random() - 0.5) * 200, 
+                          y: (Math.random() - 0.5) * 200,
+                          rotate: Math.random() * 360
+                        }}
+                        transition={{ duration: 1.5, delay: i * 0.05, repeat: Infinity, repeatDelay: 1 }}
+                        className={`absolute top-1/2 left-1/2 w-3 h-3 rounded-full ${
+                          ['bg-noven-blue', 'bg-noven-accent', 'bg-green-400', 'bg-pink-400', 'bg-yellow-400', 'bg-purple-400'][i % 6]
+                        }`}
+                      />
+                    ))}
+                    <div className="flex items-center gap-4">
+                      <motion.div
+                        animate={{ rotate: [0, -10, 10, -10, 0] }}
+                        transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 1 }}
+                      >
+                        <PartyPopper className="w-10 h-10 text-noven-accent" />
+                      </motion.div>
+                      <div>
+                        <h3 className={`text-2xl font-bold ${
+                          isDark ? 'text-white' : 'text-noven-dark'
+                        }`}>Website Launched!</h3>
+                        <p className={`text-sm ${
+                          isDark ? 'text-gray-400' : 'text-gray-500'
+                        }`}>Time to celebrate your success! 🎉</p>
+                      </div>
+                      <motion.div
+                        animate={{ rotate: [0, 10, -10, 10, 0] }}
+                        transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 1, delay: 0.25 }}
+                      >
+                        <Sparkles className="w-10 h-10 text-yellow-400" />
+                      </motion.div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
             </div>
           </div>
         </div>
 
         {/* Why Choose Us Section */}
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+        <div id="why-us" className="flex flex-col lg:flex-row gap-16 lg:gap-24 scroll-mt-24">
           {/* Left Side - Sticky Header */}
           <div className="lg:w-2/5">
             <div className="lg:sticky lg:top-32">

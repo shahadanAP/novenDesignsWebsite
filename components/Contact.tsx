@@ -15,7 +15,7 @@ const ContactForm: React.FC = () => {
     email: '',
     phone: '',
     company: '',
-    budget: '$650 (Base)',
+    budget: '$700 - $800',
     services: [] as string[],
     message: ''
   });
@@ -24,7 +24,7 @@ const ContactForm: React.FC = () => {
   const [prefilledFromServices, setPrefilledFromServices] = useState(false);
   const { isDark } = useTheme();
 
-  const budgetOptions = ['$650 (Base)', '$750 - $850', '$850 - $1,000', '$1,000+'];
+  const budgetOptions = ['$700 - $800', '$800 - $900', '$900 - $1,000', '$1,000+'];
   const serviceOptions = ['Custom Design', 'Custom Email Setup', 'Emailing System', 'AI Quote Generator'];
 
   // Pre-fill from URL params (from services page)
@@ -36,8 +36,7 @@ const ContactForm: React.FC = () => {
       setFormData(prev => ({
         ...prev,
         services: servicesParam ? servicesParam.split(',').filter(s => serviceOptions.includes(s)) : prev.services,
-        budget: budgetParam && budgetOptions.includes(budgetParam) ? budgetParam : prev.budget,
-        message: servicesParam ? `I'm interested in: ${servicesParam}.\n\nPlease let me know if you need any additional details or if you have any questions about my project.` : prev.message
+        budget: budgetParam && budgetOptions.includes(budgetParam) ? budgetParam : prev.budget
       }));
       setPrefilledFromServices(true);
       

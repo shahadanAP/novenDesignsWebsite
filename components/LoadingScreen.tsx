@@ -3,12 +3,15 @@
 import { motion } from 'framer-motion';
 import { useEffect } from 'react';
 import Image from 'next/image';
+import { useTheme } from './ThemeContext';
 
 interface LoadingScreenProps {
   onComplete: () => void;
 }
 
 export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
+  const { isDark } = useTheme();
+
   useEffect(() => {
     // Complete loading after animation
     const timer = setTimeout(() => {
@@ -23,7 +26,9 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0f]"
+      className={`fixed inset-0 z-50 flex items-center justify-center transition-colors duration-300 ${
+        isDark ? 'bg-[#0a0a0f]' : 'bg-white'
+      }`}
     >
       <div className="flex flex-col items-center">
         {/* Logo Animation */}
@@ -43,12 +48,14 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         </motion.div>
 
         {/* Loading Bar */}
-        <div className="w-64 h-1 bg-gray-800 rounded-full overflow-hidden">
+        <div className={`w-64 h-1 rounded-full overflow-hidden ${
+          isDark ? 'bg-gray-800' : 'bg-gray-200'
+        }`}>
           <motion.div
             initial={{ width: "0%" }}
             animate={{ width: "100%" }}
             transition={{ duration: 2, ease: "easeInOut" }}
-            className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"
+            className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full"
           />
         </div>
 
@@ -57,7 +64,9 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="mt-4 text-gray-400 text-sm"
+          className={`mt-4 text-sm ${
+            isDark ? 'text-gray-400' : 'text-gray-500'
+          }`}
         >
           Crafting digital experiences...
         </motion.p>

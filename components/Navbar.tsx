@@ -4,19 +4,23 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from './ThemeContext';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const { isDark, toggleTheme } = useTheme();
+  const pathname = usePathname();
+  const isHomePage = pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
       
       // Update active section based on scroll position
-      const sections = ['services', 'portfolio', 'why-us', 'contact'];
+      const sections = ['services', 'portfolio', 'our-process', 'why-us', 'contact'];
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
@@ -32,11 +36,18 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Helper to get the correct href for section links
+  const getSectionHref = (hash: string) => {
+    return isHomePage ? hash : `/${hash}`;
+  };
+
   const navLinks = [
     { name: 'Services', href: '#services' },
     { name: 'Work', href: '#portfolio' },
+    { name: 'Process', href: '#our-process' },
     { name: 'Why Us', href: '#why-us' },
     { name: 'Contact', href: '#contact' },
+    { name: 'Pricing', href: '/pricing', isPage: true },
   ];
 
   const menuVariants = {
@@ -74,36 +85,57 @@ const Navbar: React.FC = () => {
         }`}>
           <div className="px-6 md:px-8 py-4 flex justify-between items-center">
             {/* Logo */}
-            <a href="#" className="flex items-center gap-2 group relative z-10">
+            <Link href="/" className="flex items-center gap-2 group relative z-10">
               <motion.img 
                 src="/Assets/novenDesignsLogo.svg" 
                 alt="Noven Designs" 
                 className="h-10 md:h-14 w-auto"
                 whileHover={{ scale: 1.02 }}
               />
-            </a>
+            </Link>
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center gap-1">
               {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className={`relative px-5 py-2 text-sm font-medium tracking-wide transition-colors rounded-full ${
-                    activeSection === link.href.slice(1) 
-                      ? isDark ? 'text-white' : 'text-noven-dark'
-                      : isDark ? 'text-gray-400 hover:text-white' : 'text-noven-gray hover:text-noven-dark'
-                  }`}
-                >
-                  {activeSection === link.href.slice(1) && (
-                    <motion.div
-                      layoutId="activeNav"
-                      className={`absolute inset-0 rounded-full ${isDark ? 'bg-white/10' : 'bg-noven-blue/10'}`}
-                      transition={{ type: "spring", duration: 0.5 }}
-                    />
-                  )}
-                  <span className="relative z-10">{link.name}</span>
-                </a>
+                link.isPage ? (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={`relative px-5 py-2 text-sm font-medium tracking-wide transition-colors rounded-full ${
+                      pathname === link.href
+                        ? isDark ? 'text-white' : 'text-noven-dark'
+                        : isDark ? 'text-gray-400 hover:text-white' : 'text-noven-gray hover:text-noven-dark'
+                    }`}
+                  >
+                    {pathname === link.href && (
+                      <motion.div
+                        layoutId="activeNav"
+                        className={`absolute inset-0 rounded-full ${isDark ? 'bg-white/10' : 'bg-noven-blue/10'}`}
+                        transition={{ type: "spring", duration: 0.5 }}
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
+                  </Link>
+                ) : (
+                  <Link
+                    key={link.name}
+                    href={getSectionHref(link.href)}
+                    className={`relative px-5 py-2 text-sm font-medium tracking-wide transition-colors rounded-full ${
+                      isHomePage && activeSection === link.href.slice(1) 
+                        ? isDark ? 'text-white' : 'text-noven-dark'
+                        : isDark ? 'text-gray-400 hover:text-white' : 'text-noven-gray hover:text-noven-dark'
+                    }`}
+                  >
+                    {isHomePage && activeSection === link.href.slice(1) && (
+                      <motion.div
+                        layoutId="activeNav"
+                        className={`absolute inset-0 rounded-full ${isDark ? 'bg-white/10' : 'bg-noven-blue/10'}`}
+                        transition={{ type: "spring", duration: 0.5 }}
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
+                  </Link>
+                )
               ))}
             </div>
 
@@ -124,19 +156,20 @@ const Navbar: React.FC = () => {
               </motion.button>
 
               {/* CTA Button */}
-              <motion.a
-                href="#contact"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 group ${
-                  isDark 
-                    ? 'bg-white text-noven-dark hover:bg-noven-blue hover:text-white' 
-                    : 'bg-noven-blue text-white hover:bg-noven-dark'
-                }`}
-              >
-                Start Project
-                <ArrowUpRight size={16} className="group-hover:rotate-45 transition-transform" />
-              </motion.a>
+              <Link href={getSectionHref('#contact')}>
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 group cursor-pointer ${
+                    isDark 
+                      ? 'bg-white text-noven-dark hover:bg-noven-blue hover:text-white' 
+                      : 'bg-noven-blue text-white hover:bg-noven-dark'
+                  }`}
+                >
+                  Start Project
+                  <ArrowUpRight size={16} className="group-hover:rotate-45 transition-transform" />
+                </motion.div>
+              </Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -205,28 +238,29 @@ const Navbar: React.FC = () => {
               exit="closed"
               className="flex flex-col items-center justify-center h-full gap-8"
             >
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  variants={itemVariants}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`text-4xl font-header font-bold transition-colors ${
-                    isDark ? 'text-white hover:text-noven-blue' : 'text-noven-dark hover:text-noven-blue'
-                  }`}
-                >
-                  {link.name}
-                </motion.a>
+              {navLinks.map((link) => (
+                <motion.div key={link.name} variants={itemVariants}>
+                  <Link
+                    href={link.isPage ? link.href : getSectionHref(link.href)}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`text-4xl font-header font-bold transition-colors ${
+                      isDark ? 'text-white hover:text-noven-blue' : 'text-noven-dark hover:text-noven-blue'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                </motion.div>
               ))}
-              <motion.a
-                href="#contact"
-                variants={itemVariants}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="mt-8 flex items-center gap-2 bg-noven-blue text-white px-8 py-4 rounded-full font-bold text-lg"
-              >
-                Start Project
-                <ArrowUpRight size={20} />
-              </motion.a>
+              <motion.div variants={itemVariants}>
+                <Link
+                  href={getSectionHref('#contact')}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="mt-8 flex items-center gap-2 bg-noven-blue text-white px-8 py-4 rounded-full font-bold text-lg"
+                >
+                  Start Project
+                  <ArrowUpRight size={20} />
+                </Link>
+              </motion.div>
             </motion.div>
           </motion.div>
         )}

@@ -250,7 +250,7 @@ const Portfolio: React.FC = () => {
                       animate={{ opacity: 1, scale: 1, x: 0, y: 0, rotate: -6 }}
                       exit={{ opacity: 0, scale: 0.6, x: 50, y: 50, rotate: 8 }}
                       transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                      className="hidden lg:block absolute z-20 pointer-events-none rounded-2xl overflow-hidden w-[420px] h-[300px] -top-10 right-40"
+                      className={`hidden lg:block absolute z-20 pointer-events-none rounded-2xl overflow-hidden w-[320px] h-[200px] -top-6 right-40 ${isDark ? 'bg-[#1a1a24]' : 'bg-gray-100'}`}
                       style={{
                         boxShadow: isDark 
                           ? '0 60px 120px -20px rgba(67, 155, 214, 0.4), 0 30px 60px -10px rgba(0, 0, 0, 0.6)'
@@ -261,14 +261,14 @@ const Portfolio: React.FC = () => {
                       <img 
                         src={project.image} 
                         alt={project.name} 
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain p-2"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                      <div className="absolute bottom-4 left-4 right-4">
-                        <p className="text-white text-sm font-medium">{project.description}</p>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                      <div className="absolute bottom-3 left-3 right-3">
+                        <p className="text-white text-xs font-medium">{project.description}</p>
                       </div>
                       {/* Corner accent */}
-                      <div className="absolute top-0 right-0 w-20 h-20 bg-noven-blue/20 blur-2xl" />
+                      <div className="absolute top-0 right-0 w-16 h-16 bg-noven-blue/20 blur-2xl" />
                     </motion.div>
                   )}
                 </AnimatePresence>

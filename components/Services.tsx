@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import { ArrowUpRight, Star, ChevronRight } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTheme } from './ThemeContext';
+import Link from 'next/link';
 
 interface ServiceCardProps {
   icon: string;
@@ -19,18 +20,19 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, fea
   const { isDark } = useTheme();
   
   return (
-    <motion.div 
-      onMouseEnter={onHover}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className={`relative group cursor-pointer rounded-3xl transition-all duration-500 overflow-hidden ${
-        isActive 
-          ? isDark ? 'bg-white text-noven-dark' : 'bg-noven-blue text-white'
-          : isDark ? 'bg-white/5 text-white hover:bg-white/10' : 'bg-white text-noven-dark hover:shadow-xl border border-gray-100'
-      }`}
-    >
+    <Link href="/pricing">
+      <motion.div 
+        onMouseEnter={onHover}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: index * 0.1 }}
+        className={`relative group cursor-pointer rounded-3xl transition-all duration-500 overflow-hidden ${
+          isActive 
+            ? isDark ? 'bg-white text-noven-dark' : 'bg-noven-blue text-white'
+            : isDark ? 'bg-white/5 text-white hover:bg-white/10' : 'bg-white text-noven-dark hover:shadow-xl border border-gray-100'
+        }`}
+      >
       <div className="p-8 md:p-10 relative z-10">
         {/* Icon */}
         <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-8 transition-all duration-500 overflow-hidden ${
@@ -83,6 +85,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, fea
         </div>
       </div>
     </motion.div>
+    </Link>
   );
 };
 
@@ -270,19 +273,20 @@ const Services: React.FC = () => {
               Let's build something amazing together.
             </h3>
           </div>
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className={`flex items-center gap-3 px-8 py-4 rounded-full font-bold transition-colors ${
-              isDark 
-                ? 'bg-white text-noven-dark hover:bg-noven-blue hover:text-white' 
-                : 'bg-noven-blue text-white hover:bg-noven-dark'
-            }`}
-          >
-            Get Started
-            <ArrowUpRight size={18} />
-          </motion.a>
+          <Link href="/pricing">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className={`flex items-center gap-3 px-8 py-4 rounded-full font-bold transition-colors cursor-pointer ${
+                isDark 
+                  ? 'bg-white text-noven-dark hover:bg-noven-blue hover:text-white' 
+                  : 'bg-noven-blue text-white hover:bg-noven-dark'
+              }`}
+            >
+              View Pricing
+              <ArrowUpRight size={18} />
+            </motion.div>
+          </Link>
         </motion.div>
       </div>
     </section>

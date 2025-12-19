@@ -79,7 +79,7 @@ const Footer: React.FC = () => {
               </p>
             </div>
             <motion.a
-              href="#contact"
+              href="/#contact"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className={`flex items-center gap-3 px-10 py-5 rounded-full font-bold text-lg transition-all shrink-0 ${
