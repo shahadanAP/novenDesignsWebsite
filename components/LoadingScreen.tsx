@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useEffect } from 'react';
+import Image from 'next/image';
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -32,20 +33,13 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           transition={{ duration: 0.5 }}
           className="mb-8"
         >
-          <motion.h1 
-            className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 bg-clip-text text-transparent"
-            animate={{ 
-              backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-            }}
-            transition={{ 
-              duration: 3, 
-              repeat: Infinity,
-              ease: "linear"
-            }}
-            style={{ backgroundSize: "200% 200%" }}
-          >
-            Noven Designs
-          </motion.h1>
+          <Image
+            src="/Assets/novenDesignsLogo.svg"
+            alt="Noven Designs Logo"
+            width={200}
+            height={200}
+            priority
+          />
         </motion.div>
 
         {/* Loading Bar */}
