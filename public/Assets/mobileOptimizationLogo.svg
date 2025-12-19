@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 408.05 230.56">
+  <!-- Generator: Adobe Illustrator 29.8.3, SVG Export Plug-In . SVG Version: 2.1.1 Build 3)  -->
+  <defs>
+    <style>
+      .st0 {
+        stroke: #424142;
+        stroke-miterlimit: 10;
+        stroke-width: 6px;
+      }
+
+      .st0, .st1 {
+        fill: #fff;
+      }
+
+      .st2 {
+        fill: #449bd5;
+      }
+    </style>
+  </defs>
+  <rect class="st0" x="124.84" y="5.07" width="126.9" height="220.42" rx="10" ry="10"/>
+  <rect class="st2" x="161.23" y="14.47" width="54.1" height="9.14" rx="3.34" ry="3.34"/>
+  <ellipse class="st2" cx="249.34" cy="173.25" rx="33.87" ry="33.32"/>
+  <polygon class="st1" points="243.22 187.74 240.35 190.22 227.46 175.73 230.34 173.25 243.22 187.74"/>
+  <polygon class="st1" points="267.75 155.9 271.2 159.11 241.11 190.61 237.66 187.4 267.75 155.9"/>
+</svg>
