@@ -146,6 +146,7 @@ const Navbar: React.FC = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={toggleTheme}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 className={`p-3 rounded-full transition-colors ${
                   isDark 
                     ? 'bg-white/10 text-white hover:bg-white/20' 
@@ -177,6 +178,7 @@ const Navbar: React.FC = () => {
               <motion.button
                 whileTap={{ scale: 0.9 }}
                 onClick={toggleTheme}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 className={`p-2 rounded-full ${
                   isDark ? 'text-white' : 'text-noven-dark'
                 }`}
@@ -189,6 +191,8 @@ const Navbar: React.FC = () => {
                   isDark ? 'text-white' : 'text-noven-dark'
                 }`}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isMobileMenuOpen}
               >
                 <AnimatePresence mode="wait">
                   {isMobileMenuOpen ? (

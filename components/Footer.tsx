@@ -31,7 +31,7 @@ const Footer: React.FC = () => {
   };
 
   const socialLinks = [
-    { icon: Instagram, href: '#', label: 'Instagram' },
+    { icon: Instagram, href: 'https://www.instagram.com/novendesigns/', label: 'Instagram' },
     { icon: Twitter, href: '#', label: 'Twitter' },
     { icon: Linkedin, href: '#', label: 'LinkedIn' },
     { icon: Github, href: '#', label: 'GitHub' },
@@ -124,6 +124,7 @@ const Footer: React.FC = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="bg-noven-blue text-white px-5 py-3 rounded-xl hover:bg-noven-dark transition-all"
+                  aria-label="Subscribe to newsletter"
                 >
                   <Mail size={18} />
                 </motion.button>
@@ -156,7 +157,7 @@ const Footer: React.FC = () => {
 
           {/* Links Columns */}
           <div>
-            <h4 className={`font-semibold uppercase tracking-widest text-sm mb-6 ${isDark ? 'text-white' : 'text-noven-dark'}`}>Explore</h4>
+            <h3 className={`font-semibold uppercase tracking-widest text-sm mb-6 ${isDark ? 'text-white' : 'text-noven-dark'}`}>Explore</h3>
             <ul className="space-y-4">
               {footerLinks.explore.map((link) => (
                 <li key={link.name}>
@@ -175,7 +176,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className={`font-semibold uppercase tracking-widest text-sm mb-6 ${isDark ? 'text-white' : 'text-noven-dark'}`}>Services</h4>
+            <h3 className={`font-semibold uppercase tracking-widest text-sm mb-6 ${isDark ? 'text-white' : 'text-noven-dark'}`}>Services</h3>
             <ul className="space-y-4">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
@@ -194,7 +195,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className={`font-semibold uppercase tracking-widest text-sm mb-6 ${isDark ? 'text-white' : 'text-noven-dark'}`}>Company</h4>
+            <h3 className={`font-semibold uppercase tracking-widest text-sm mb-6 ${isDark ? 'text-white' : 'text-noven-dark'}`}>Company</h3>
             <ul className="space-y-4">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>

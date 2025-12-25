@@ -1,36 +1,12 @@
 "use client";
 
-import React, { useRef } from 'react';
-import { ArrowRight, ArrowDown, Star, Play } from 'lucide-react';
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
+import React from 'react';
+import { ArrowRight, Play } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useTheme } from './ThemeContext';
 
 const Hero: React.FC = () => {
   const { isDark } = useTheme();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const yReverse = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.9]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 10]);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothMouseX = useSpring(mouseX, { stiffness: 50, damping: 20 });
-  const smoothMouseY = useSpring(mouseY, { stiffness: 50, damping: 20 });
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) / 50;
-    const y = (e.clientY - rect.top - rect.height / 2) / 50;
-    mouseX.set(x);
-    mouseY.set(y);
-  };
 
   const features = [
     'Custom Design',
@@ -41,138 +17,109 @@ const Hero: React.FC = () => {
     'CRM Built-in',
   ];
 
-  const textVariants = {
-    hidden: { opacity: 0, y: 60 },
-    visible: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        delay: i * 0.1 + 0.3,
-        duration: 0.8,
-        ease: [0.22, 1, 0.36, 1]
-      }
-    })
-  };
-
   return (
-    <section 
-      ref={containerRef}
+    <section
       className={`relative min-h-screen flex items-center overflow-hidden transition-colors duration-300 ${
         isDark ? 'bg-[#0a0a0f]' : 'bg-white'
       }`}
-      onMouseMove={handleMouseMove}
     >
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
-        {/* Gradient Orbs with Parallax */}
-        <motion.div 
-          style={{ x: smoothMouseX, y: smoothMouseY }}
-          className={`absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full blur-[120px] animate-blob ${
+        {/* Gradient Orbs - CSS-only animation for better performance */}
+        <div 
+          className={`absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full blur-[120px] animate-blob will-change-transform ${
             isDark ? 'bg-noven-blue/20' : 'bg-noven-blue/10'
           }`}
         />
-        <motion.div 
-          style={{ x: useTransform(smoothMouseX, v => -v), y: useTransform(smoothMouseY, v => -v) }}
-          className={`absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full blur-[120px] animate-blob animation-delay-2000 ${
+        <div 
+          className={`absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full blur-[120px] animate-blob animation-delay-2000 will-change-transform ${
             isDark ? 'bg-noven-purple/20' : 'bg-noven-accent/10'
           }`}
         />
         
-        {/* Parallax Floating Elements */}
-        <motion.div
-          style={{ y: yReverse }}
-          className={`absolute top-20 right-20 w-20 h-20 rounded-full border-2 ${
+        {/* Simplified Floating Elements - Using CSS for mobile performance */}
+        <div
+          className={`absolute top-20 right-20 w-20 h-20 rounded-full border-2 hidden md:block ${
             isDark ? 'border-white/10' : 'border-noven-blue/20'
           }`}
         />
-        <motion.div
-          style={{ y: useTransform(scrollYProgress, [0, 1], [0, 150]), rotate }}
-          className={`absolute bottom-40 left-20 w-32 h-32 rounded-2xl ${
+        <div
+          className={`absolute bottom-40 left-20 w-32 h-32 rounded-2xl hidden md:block ${
             isDark ? 'bg-noven-blue/10' : 'bg-noven-blue/5'
           }`}
         />
-        <motion.div
-          style={{ y: useTransform(scrollYProgress, [0, 1], [0, -80]) }}
-          className={`absolute top-1/3 right-1/4 w-4 h-4 rounded-full ${
+        <div
+          className={`absolute top-1/3 right-1/4 w-4 h-4 rounded-full hidden md:block ${
             isDark ? 'bg-noven-accent/40' : 'bg-noven-accent/30'
           }`}
         />
-        <motion.div
-          style={{ y: useTransform(scrollYProgress, [0, 1], [0, 120]) }}
-          className={`absolute bottom-1/3 left-1/3 w-6 h-6 rounded-full ${
+        <div
+          className={`absolute bottom-1/3 left-1/3 w-6 h-6 rounded-full hidden md:block ${
             isDark ? 'bg-noven-blue/40' : 'bg-noven-blue/30'
           }`}
         />
         
-        {/* Grid Pattern */}
-        <motion.div 
-          style={{ y: useTransform(scrollYProgress, [0, 1], [0, 50]) }}
+        {/* Grid Pattern - Static for better performance */}
+        <div 
           className={`absolute inset-0 bg-[linear-gradient(rgba(67,155,214,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(67,155,214,0.03)_1px,transparent_1px)] bg-[size:60px_60px] ${
             isDark ? 'opacity-50' : 'opacity-100'
           }`} 
         />
       </div>
 
-      <motion.div style={{ y, opacity, scale }} className="container mx-auto px-6 relative z-10 pt-32 pb-20">
+      <div className="container mx-auto px-6 relative z-10 pt-32 pb-20">
         <div className="max-w-6xl mx-auto">
           {/* Main Headline - Styled like the reference */}
           <div className="text-center mb-12">
-            {/* ITS NOT JUST A */}
+            {/* ITS NOT JUST A - LCP element, no animation delay to avoid render blocking */}
             <div className="overflow-hidden">
-              <motion.h1
-                custom={0}
-                variants={textVariants}
-                initial="hidden"
-                animate="visible"
+              <h1
                 className={`font-header text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-[0.2em] mb-2 ${
                   isDark ? 'text-white' : 'text-noven-dark'
                 }`}
               >
                 ITS NOT JUST A
-              </motion.h1>
+              </h1>
             </div>
             
             {/* WEBSITE - Large with gradient */}
             <div className="overflow-hidden">
-              <motion.h1
-                custom={1}
-                variants={textVariants}
-                initial="hidden"
-                animate="visible"
+              <motion.h2
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className={`font-header text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] font-black uppercase leading-[0.9] tracking-[0.1em] mb-2 ${
                   isDark ? 'text-white' : 'text-noven-dark'
                 }`}
               >
                 WEBSITE
-              </motion.h1>
+              </motion.h2>
             </div>
             
             {/* IT YOUR */}
             <div className="overflow-hidden">
-              <motion.h1
-                custom={2}
-                variants={textVariants}
-                initial="hidden"
-                animate="visible"
+              <motion.h2
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className={`font-header text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-[0.2em] mb-2 ${
                   isDark ? 'text-white' : 'text-noven-dark'
                 }`}
               >
                 IT YOUR
-              </motion.h1>
+              </motion.h2>
             </div>
             
             {/* ONLINE IDENTITY - Large gradient text */}
             <div className="overflow-hidden">
-              <motion.h1
-                custom={3}
-                variants={textVariants}
-                initial="hidden"
-                animate="visible"
+              <motion.h2
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="font-header text-5xl sm:text-6xl md:text-7xl lg:text-[8rem] font-black uppercase leading-[0.9] tracking-[0.05em]"
               >
                 <span className="gradient-text">ONLINE IDENTITY</span>
-              </motion.h1>
+              </motion.h2>
             </div>
           </div>
 
@@ -201,7 +148,7 @@ const Hero: React.FC = () => {
               whileTap={{ scale: 0.95 }}
               className="relative bg-noven-blue text-white px-8 sm:px-12 md:px-16 py-6 sm:py-8 md:py-10 rounded-2xl shadow-xl shadow-noven-blue/30"
             >
-              <p className="font-mono text-base sm:text-lg md:text-xl tracking-[0.2em] sm:tracking-[0.3em] leading-relaxed text-center">
+              <p className="font-mono font-semibold text-base sm:text-lg md:text-xl tracking-[0.2em] sm:tracking-[0.3em] leading-relaxed text-center">
                 lets build your<br/>
                 identity
               </p>
@@ -263,7 +210,7 @@ const Hero: React.FC = () => {
               className={`group relative overflow-hidden px-10 py-5 rounded-full font-bold text-lg flex items-center gap-3 transition-shadow ${
                 isDark 
                   ? 'bg-white text-noven-dark hover:shadow-[0_0_40px_rgba(67,155,214,0.3)]' 
-                  : 'bg-noven-blue text-white hover:shadow-[0_0_40px_rgba(67,155,214,0.3)]'
+                  : 'bg-noven-dark text-white hover:shadow-[0_0_40px_rgba(67,155,214,0.3)] hover:bg-noven-blue'
               }`}
             >
               <span className="relative z-10">Start Your Project</span>

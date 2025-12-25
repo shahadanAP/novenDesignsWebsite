@@ -227,6 +227,32 @@ body {
   animation-delay: 4s;
 }
 
+/* GPU-accelerated animations for better performance */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Optimize blob animations with contain */
+.animate-blob {
+  contain: layout style paint;
+  will-change: transform;
+}
+
 /* Container max width */
 .container {
   max-width: 1280px;

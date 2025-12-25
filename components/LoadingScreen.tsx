@@ -13,10 +13,10 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const { isDark } = useTheme();
 
   useEffect(() => {
-    // Complete loading after animation
+    // Reduced loading time for better LCP performance
     const timer = setTimeout(() => {
       onComplete();
-    }, 2500);
+    }, 800);
 
     return () => clearTimeout(timer);
   }, [onComplete]);
@@ -54,7 +54,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           <motion.div
             initial={{ width: "0%" }}
             animate={{ width: "100%" }}
-            transition={{ duration: 2, ease: "easeInOut" }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
             className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full"
           />
         </div>

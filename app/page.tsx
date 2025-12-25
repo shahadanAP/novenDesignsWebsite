@@ -1,16 +1,19 @@
 "use client";
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/components/ThemeContext';
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Portfolio from "@/components/Portfolio";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 import LoadingScreen from "@/components/LoadingScreen";
+
+// Lazy load below-the-fold components to reduce initial bundle
+const Services = dynamic(() => import("@/components/Services"), { ssr: true });
+const Portfolio = dynamic(() => import("@/components/Portfolio"), { ssr: true });
+const WhyChooseUs = dynamic(() => import("@/components/WhyChooseUs"), { ssr: true });
+const Contact = dynamic(() => import("@/components/Contact"), { ssr: true });
+const Footer = dynamic(() => import("@/components/Footer"), { ssr: true });
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
