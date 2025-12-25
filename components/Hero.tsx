@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Play, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTheme } from './ThemeContext';
 
@@ -287,7 +287,7 @@ const Hero: React.FC = () => {
             <motion.div className="w-1 h-2 bg-noven-blue rounded-full" />
           </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 };
