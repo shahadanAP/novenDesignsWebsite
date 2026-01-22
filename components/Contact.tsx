@@ -18,7 +18,8 @@ const ContactForm: React.FC = () => {
     budget: '$700 - $800',
     services: [] as string[],
     imagePackage: '',
-    message: ''
+    message: '',
+    website: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -180,6 +181,17 @@ const ContactForm: React.FC = () => {
                 )}
                 
                 <div className="space-y-6">
+                  <div className="hidden" aria-hidden="true">
+                    <label className="sr-only" htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label className={`text-xs font-semibold uppercase tracking-widest ${isDark ? 'text-gray-400' : 'text-noven-gray'}`}>Name *</label>
