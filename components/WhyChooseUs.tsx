@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from 'react';
-import { PenTool, DollarSign, ShieldCheck, Smartphone, Search, Users, Check, ArrowRight, Sparkles, PartyPopper } from 'lucide-react';
+import { Check, ArrowRight, Sparkles, PartyPopper, Zap, Trophy, Clock, Heart, Shield, Star, TrendingUp, Award } from 'lucide-react';
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { useTheme } from './ThemeContext';
 
@@ -75,38 +75,6 @@ const WhyChooseUs: React.FC = () => {
     }
   ];
 
-  const features = [
-    {
-      icon: PenTool,
-      title: "Unique Custom Design",
-      desc: "No templates. Every pixel is crafted specifically for your brand identity and business goals."
-    },
-    {
-      icon: ShieldCheck,
-      title: "Brand Identity Integration",
-      desc: "We ensure your website aligns flawlessly with your logo, colors, and brand voice."
-    },
-    {
-      icon: Smartphone,
-      title: "100% Mobile Friendly",
-      desc: "Flawless experience across all devices. Your site adapts perfectly to any screen size."
-    },
-    {
-      icon: Search,
-      title: "SEO Optimized",
-      desc: "Built from the ground up to rank. We implement best practices for maximum visibility."
-    },
-    {
-      icon: DollarSign,
-      title: "Affordable Excellence",
-      desc: "Premium quality at competitive rates. High-end design doesn't have to break the bank."
-    },
-    {
-      icon: Users,
-      title: "Easy to Manage",
-      desc: "Update your content with confidence using intuitive admin tools. No coding required."
-    }
-  ];
 
   // Parallax transforms
   const parallaxY1 = useTransform(scrollYProgress, [0, 1], [0, -150]);
@@ -191,7 +159,7 @@ const WhyChooseUs: React.FC = () => {
               viewport={{ once: true }}
               className="md:mt-8"
             >
-              <a href="#contact" className="inline-flex items-center gap-2 bg-noven-blue text-white px-8 py-4 rounded-lg font-medium hover:bg-noven-dark transition-colors">
+              <a href="/contact" className="inline-flex items-center gap-2 bg-noven-blue text-white px-8 py-4 rounded-lg font-medium hover:bg-noven-dark transition-colors">
                 what to expect?
               </a>
             </motion.div>
@@ -357,139 +325,255 @@ const WhyChooseUs: React.FC = () => {
           </div>
         </div>
 
-        {/* Why Choose Us Section */}
-        <div id="why-us" className="flex flex-col lg:flex-row gap-16 lg:gap-24 scroll-mt-24">
-          {/* Left Side - Sticky Header */}
-          <div className="lg:w-2/5">
-            <div className="lg:sticky lg:top-32">
+        {/* Why Choose Us Section - Redesigned */}
+        <div id="why-us" className="scroll-mt-24">
+          {/* Section Header */}
+          <div className="text-center max-w-4xl mx-auto mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="flex items-center justify-center gap-3 mb-6"
+            >
+              <div className="w-12 h-px bg-noven-accent" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-noven-accent/10 text-noven-accent text-xs font-semibold tracking-wider">
+                <Trophy size={14} />
+                THE NOVEN DIFFERENCE
+              </span>
+              <div className="w-12 h-px bg-noven-accent" />
+            </motion.div>
+            
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className={`font-header text-4xl sm:text-5xl md:text-6xl font-black uppercase leading-tight mb-6 ${
+                isDark ? 'text-white' : 'text-noven-dark'
+              }`}
+            >
+              Why Businesses <span className="gradient-text">Trust Us</span>
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className={`text-lg sm:text-xl max-w-2xl mx-auto ${
+                isDark ? 'text-gray-400' : 'text-noven-gray'
+              }`}
+            >
+              We don't just build websites—we create digital experiences that convert visitors into customers and drive measurable growth.
+            </motion.p>
+          </div>
+
+          {/* Stats Grid */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="flex flex-wrap justify-center gap-4 md:gap-6 mb-16"
+          >
+            {[
+              { value: '100%', label: 'Client Satisfaction', icon: Heart },
+              { value: '24h', label: 'Response Time', icon: Zap },
+              { value: '3x', label: 'Avg. Sales Boost', icon: TrendingUp },
+            ].map((stat, i) => (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                key={i}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="flex items-center gap-4 mb-6"
+                transition={{ delay: 0.4 + i * 0.1 }}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className={`text-center p-6 rounded-2xl transition-all w-full sm:w-auto sm:min-w-[200px] ${
+                  isDark 
+                    ? 'bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 hover:border-noven-blue/50' 
+                    : 'bg-gradient-to-br from-white to-gray-50 border border-gray-100 hover:border-noven-blue/50 hover:shadow-xl'
+                }`}
               >
-                <div className="w-12 h-px bg-noven-blue" />
-                <span className="text-noven-blue font-mono text-sm tracking-widest uppercase">Why Us</span>
+                <div className={`w-12 h-12 mx-auto mb-3 rounded-xl flex items-center justify-center ${
+                  isDark ? 'bg-noven-blue/20' : 'bg-noven-blue/10'
+                }`}>
+                  <stat.icon size={24} className="text-noven-blue" />
+                </div>
+                <div className={`text-3xl md:text-4xl font-black mb-1 ${
+                  isDark ? 'text-white' : 'text-noven-dark'
+                }`}>
+                  {stat.value}
+                </div>
+                <div className={`text-xs md:text-sm font-medium ${
+                  isDark ? 'text-gray-400' : 'text-noven-gray'
+                }`}>
+                  {stat.label}
+                </div>
               </motion.div>
-              
-              <motion.h2
+            ))}
+          </motion.div>
+
+          {/* Key Differentiators Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            {[
+              {
+                icon: Zap,
+                title: 'Lightning Fast Delivery',
+                description: 'Your website ready in 2-3 weeks, not months. We move fast without sacrificing quality.',
+                highlight: '3x faster than agencies'
+              },
+              {
+                icon: Shield,
+                title: '100% Money-Back Guarantee',
+                description: 'Not satisfied with initial concepts? Full refund, no questions asked. Your success is our reputation.',
+                highlight: 'Zero risk for you'
+              },
+              {
+                icon: Heart,
+                title: 'Built for Your Success',
+                description: 'Every pixel is designed to convert. We focus on what matters: growing your business.',
+                highlight: 'ROI-focused design'
+              },
+              {
+                icon: Clock,
+                title: 'Unlimited Revisions',
+                description: 'Perfect is the only acceptable outcome. We refine until you are absolutely thrilled.',
+                highlight: 'No revision limits'
+              },
+              {
+                icon: Star,
+                title: 'Premium Support',
+                description: '24/7 response time with direct access to your designer. No middlemen, just results.',
+                highlight: 'Always here for you'
+              },
+              {
+                icon: Trophy,
+                title: 'Award-Winning Design',
+                description: 'Modern, eye-catching designs that make your competitors jealous and customers excited.',
+                highlight: 'Stand out instantly'
+              },
+            ].map((item, index) => (
+              <motion.div
+                key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className={`font-header text-5xl md:text-6xl font-black uppercase leading-[0.9] mb-8 ${
-                  isDark ? 'text-white' : 'text-noven-dark'
+                transition={{ delay: 0.1 * index }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className={`group relative p-6 md:p-8 rounded-3xl transition-all duration-300 overflow-hidden ${
+                  isDark 
+                    ? 'bg-gradient-to-br from-white/5 to-white/[0.02] hover:from-noven-blue/20 hover:to-noven-accent/10 border border-white/10 hover:border-noven-blue/50' 
+                    : 'bg-white hover:bg-gradient-to-br hover:from-noven-blue/5 hover:to-noven-accent/5 border border-gray-100 hover:border-noven-blue/30 shadow-lg hover:shadow-2xl hover:shadow-noven-blue/20'
                 }`}
               >
-                Why Choose<br/>
-                <span className="gradient-text">Noven?</span>
-              </motion.h2>
-
-              {/* Guarantee Box */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className={`gradient-border rounded-2xl p-8 ${
-                  isDark ? 'bg-noven-dark' : 'bg-white'
-                }`}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-noven-accent/20 flex items-center justify-center">
-                    <Check size={18} className="text-noven-accent" />
-                  </div>
-                  <span className="text-noven-accent font-mono text-sm">100% GUARANTEE</span>
+                {/* Highlight Badge */}
+                <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-4 ${
+                  isDark ? 'bg-noven-accent/20 text-noven-accent' : 'bg-noven-accent/10 text-noven-accent'
+                }`}>
+                  <Sparkles size={12} />
+                  {item.highlight}
                 </div>
-                <h3 className={`text-2xl font-header font-bold mb-4 ${
+
+                {/* Icon */}
+                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-all duration-300 ${
+                  isDark 
+                    ? 'bg-noven-blue/20 group-hover:bg-noven-blue/30' 
+                    : 'bg-noven-blue/10 group-hover:bg-noven-blue/20'
+                }`}>
+                  <item.icon size={28} strokeWidth={2} className="text-noven-blue" />
+                </div>
+
+                {/* Content */}
+                <h3 className={`font-header text-xl md:text-2xl font-bold mb-3 transition-colors ${
                   isDark ? 'text-white' : 'text-noven-dark'
                 }`}>
-                  Risk-free, love it or money back.
+                  {item.title}
                 </h3>
-                <p className={`leading-relaxed ${
+                <p className={`text-sm leading-relaxed transition-colors ${
                   isDark ? 'text-gray-400' : 'text-noven-gray'
                 }`}>
-                  We're so confident in our work that we offer a full refund if you're not completely satisfied with the initial design concepts.
+                  {item.description}
                 </p>
+
+                {/* Decorative Elements */}
+                <div className="absolute -top-10 -right-10 w-32 h-32 bg-noven-blue/5 rounded-full blur-3xl group-hover:bg-noven-blue/10 transition-all" />
+                <div className={`absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all ${
+                  isDark ? 'bg-white/10' : 'bg-noven-blue/10'
+                }`}>
+                  <ArrowRight size={16} className="text-noven-blue" />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Final CTA Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className={`relative rounded-3xl p-8 md:p-12 text-center overflow-hidden ${
+              isDark 
+                ? 'bg-gradient-to-br from-noven-blue/20 via-noven-purple/10 to-noven-accent/10 border border-noven-blue/30' 
+                : 'bg-gradient-to-br from-noven-blue/10 via-noven-purple/5 to-noven-accent/10 border border-noven-blue/20 shadow-2xl'
+            }`}
+          >
+            {/* Background Elements */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(67,155,214,0.15),transparent_70%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(245,157,57,0.1),transparent_70%)]" />
+            
+            <div className="relative z-10">
+              <motion.div
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2, type: "spring" }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/20 text-green-500 text-sm font-bold mb-6"
+              >
+                <Check size={16} />
+                LIMITED TIME: 50% Off Your First Project
               </motion.div>
 
-              {/* CTA */}
-              <motion.a
-                href="#contact"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className={`inline-flex items-center gap-3 mt-8 px-8 py-4 rounded-full font-bold transition-colors ${
-                  isDark 
-                    ? 'bg-white text-noven-dark hover:bg-noven-blue hover:text-white'
-                    : 'bg-noven-blue text-white hover:bg-noven-dark'
-                }`}
-              >
-                Start Your Project
-                <ArrowRight size={18} />
-              </motion.a>
-            </div>
-          </div>
+              <h3 className={`font-header text-3xl md:text-4xl font-black mb-4 ${
+                isDark ? 'text-white' : 'text-noven-dark'
+              }`}>
+                Ready to Transform Your Business?
+              </h3>
+              <p className={`text-lg mb-8 max-w-2xl mx-auto ${
+                isDark ? 'text-gray-300' : 'text-noven-gray'
+              }`}>
+                Join successful businesses who've already made the switch. 
+                <strong className="text-noven-blue"> Your competitors are already ahead</strong>—don't get left behind.
+              </p>
 
-          {/* Right Side - Features Grid */}
-          <div className="lg:w-3/5">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {features.map((feature, index) => {
-                const Icon = feature.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    whileHover={{ scale: 1.03, y: -8 }}
-                    className={`group relative rounded-2xl p-8 transition-all duration-300 border cursor-pointer overflow-hidden ${
-                      isDark 
-                        ? 'bg-[#16161f] hover:bg-noven-blue border-white/5 hover:border-noven-blue'
-                        : 'bg-white hover:bg-noven-blue border-gray-100 hover:border-noven-blue hover:shadow-2xl hover:shadow-noven-blue/20'
-                    }`}
-                  >
-                    {/* Icon - Extra Extra Large */}
-                    <div className={`w-24 h-24 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 ${
-                      isDark 
-                        ? 'bg-noven-blue/20 group-hover:bg-white/20'
-                        : 'bg-noven-blue/10 group-hover:bg-white/20'
-                    }`}>
-                      <Icon size={48} strokeWidth={1.5} className={`transition-colors duration-300 ${
-                        isDark 
-                          ? 'text-noven-blue group-hover:text-white'
-                          : 'text-noven-blue group-hover:text-white'
-                      }`} />
-                    </div>
-                    
-                    {/* Content */}
-                    <h3 className={`font-header text-xl font-bold mb-3 transition-colors duration-300 ${
-                      isDark 
-                        ? 'text-white group-hover:text-white'
-                        : 'text-noven-dark group-hover:text-white'
-                    }`}>
-                      {feature.title}
-                    </h3>
-                    <p className={`text-sm leading-relaxed transition-colors duration-300 ${
-                      isDark 
-                        ? 'text-gray-400 group-hover:text-white/80'
-                        : 'text-noven-gray group-hover:text-white/80'
-                    }`}>
-                      {feature.desc}
-                    </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <motion.a
+                  href="/contact"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-lg bg-gradient-to-r from-noven-blue to-noven-accent text-white shadow-xl hover:shadow-2xl hover:shadow-noven-blue/40 transition-all"
+                >
+                  Start Your Project Now
+                  <ArrowRight size={20} />
+                </motion.a>
+                <motion.a
+                  href="/pricing"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-lg transition-all ${
+                    isDark 
+                      ? 'bg-white/10 text-white hover:bg-white/20 border border-white/20' 
+                      : 'bg-white text-noven-dark hover:bg-gray-50 border border-gray-200 shadow-lg'
+                  }`}
+                >
+                  View Pricing
+                </motion.a>
+              </div>
 
-                    {/* Hover Arrow */}
-                    <div className={`absolute top-6 right-6 w-12 h-12 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-white/20`}>
-                      <ArrowRight size={20} className="text-white" />
-                    </div>
-                  </motion.div>
-                );
-              })}
+              <p className={`text-sm mt-6 ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+                ✓ No credit card required  •  ✓ Free consultation  •  ✓ 100% money-back guarantee
+              </p>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

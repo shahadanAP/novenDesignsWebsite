@@ -17,6 +17,7 @@ const ContactForm: React.FC = () => {
     company: '',
     budget: '$700 - $800',
     services: [] as string[],
+    imagePackage: '',
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -26,17 +27,20 @@ const ContactForm: React.FC = () => {
 
   const budgetOptions = ['$700 - $800', '$800 - $900', '$900 - $1,000', '$1,000+'];
   const serviceOptions = ['Custom Design', 'Custom Email Setup', 'Emailing System', 'AI Quote Generator'];
+  const imagePackageOptions = ['1-5 Images - $25/image', '6-20 Images - $20/image', '21-50 Images - $15/image', '51+ Images - $10/image'];
 
-  // Pre-fill from URL params (from services page)
+  // Pre-fill from URL params (from services page or pricing page)
   useEffect(() => {
     const servicesParam = searchParams.get('services');
     const budgetParam = searchParams.get('budget');
+    const imagePackageParam = searchParams.get('imagePackage');
     
-    if (servicesParam || budgetParam) {
+    if (servicesParam || budgetParam || imagePackageParam) {
       setFormData(prev => ({
         ...prev,
         services: servicesParam ? servicesParam.split(',').filter(s => serviceOptions.includes(s)) : prev.services,
-        budget: budgetParam && budgetOptions.includes(budgetParam) ? budgetParam : prev.budget
+        budget: budgetParam && budgetOptions.includes(budgetParam) ? budgetParam : prev.budget,
+        imagePackage: imagePackageParam || prev.imagePackage
       }));
       setPrefilledFromServices(true);
       
@@ -208,6 +212,16 @@ const ContactForm: React.FC = () => {
                         <button key={service} type="button" onClick={() => toggleService(service)} className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${formData.services.includes(service) ? 'bg-noven-blue text-white' : isDark ? 'bg-white/5 text-gray-400 border border-white/10 hover:border-white/30' : 'bg-gray-50 text-noven-gray border border-gray-200 hover:border-noven-blue'}`}>{service}</button>
                       ))}
                     </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <label className={`text-xs font-semibold uppercase tracking-widest ${isDark ? 'text-gray-400' : 'text-noven-gray'}`}>Image Enhancement Package</label>
+                    <div className="grid grid-cols-2 gap-3">
+                      {imagePackageOptions.map((pkg) => (
+                        <button key={pkg} type="button" onClick={() => setFormData({...formData, imagePackage: formData.imagePackage === pkg ? '' : pkg})} className={`px-4 py-3 rounded-xl text-xs sm:text-sm font-medium transition-all ${formData.imagePackage === pkg ? 'bg-noven-accent text-white' : isDark ? 'bg-white/5 text-gray-400 border border-white/10 hover:border-noven-accent/50' : 'bg-gray-50 text-noven-gray border border-gray-200 hover:border-noven-accent'}`}>{pkg}</button>
+                      ))}
+                    </div>
+                    <p className={`text-xs ${isDark ? 'text-gray-500' : 'text-noven-gray/60'}`}>Optional - Select if you need image enhancement service</p>
                   </div>
 
                   <div className="space-y-3">

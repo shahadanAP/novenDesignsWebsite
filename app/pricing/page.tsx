@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { Check, ArrowRight, Sparkles, Mail, Server, HelpCircle, Star, Bot } from 'lucide-react';
+import { Check, ArrowRight, Sparkles, Mail, Server, HelpCircle, Star, Bot, Camera, Image } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import Navbar from "@/components/Navbar";
@@ -15,12 +15,21 @@ interface AddOn {
   price: number | string;
   icon: React.ReactNode;
   priceNote?: string;
+  isNew?: boolean;
 }
+
+const imageEnhancementTiers = [
+  { id: 'tier-1-5', label: '1-5 Images', price: 25, description: 'Perfect for quick projects', savings: null },
+  { id: 'tier-6-20', label: '6-20 Images', price: 20, description: 'Great for small menus', savings: 'Save 20%' },
+  { id: 'tier-21-50', label: '21-50 Images', price: 15, description: 'Best for full catalogs', savings: 'Save 40%', popular: true },
+  { id: 'tier-51-plus', label: '51+ Images', price: 10, description: 'Enterprise & agencies', savings: 'Save 60%', bestValue: true },
+];
 
 export default function PricingPage() {
   const { isDark } = useTheme();
   const router = useRouter();
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
+  const [selectedImageTier, setSelectedImageTier] = useState<string | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -102,6 +111,7 @@ export default function PricingPage() {
   const getSelectedServicesForQuote = () => {
     const services: string[] = ['Custom Design'];
     selectedAddOns.forEach(id => {
+      if (id === 'image-enhancement') services.push('Image Enhancement');
       if (id === 'ai-quote-generator') services.push('AI Quote Generator');
       if (id === 'email-system') services.push('Emailing System');
       if (id === 'business-email') services.push('Custom Email Setup');
@@ -128,7 +138,7 @@ export default function PricingPage() {
       ...(hasBackend && { backend: 'true' })
     });
     
-    router.push(`/?${queryParams.toString()}#contact`);
+    router.push(`/contact?${queryParams.toString()}`);
   };
 
   return (
@@ -317,8 +327,8 @@ export default function PricingPage() {
                         {/* Content */}
                         <div className="flex-grow min-w-0">
                           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 mb-2">
-                            <div className="flex items-center gap-2">
-                              <div className={`${selectedAddOns.includes(addon.id) ? 'text-white' : 'text-noven-blue'}`}>
+                            <div className="flex items-center gap-2 min-w-0">
+                              <div className={`${selectedAddOns.includes(addon.id) ? 'text-white' : 'text-noven-blue'} flex-shrink-0`}>
                                 {addon.icon}
                               </div>
                               <h3 className={`font-bold text-base sm:text-lg truncate ${
@@ -328,8 +338,17 @@ export default function PricingPage() {
                               }`}>
                                 {addon.name}
                               </h3>
+                              {addon.isNew && (
+                                <span className={`px-2 py-0.5 text-xs font-bold rounded-full flex-shrink-0 ${
+                                  selectedAddOns.includes(addon.id)
+                                    ? 'bg-white text-noven-blue'
+                                    : 'bg-green-500 text-white'
+                                }`}>
+                                  NEW
+                                </span>
+                              )}
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 flex-shrink-0">
                               <span className={`font-bold text-lg sm:text-xl whitespace-nowrap ${
                                 selectedAddOns.includes(addon.id) 
                                   ? 'text-white' 
@@ -415,6 +434,172 @@ export default function PricingPage() {
               </motion.div>
             </div>
           </div>
+
+          {/* Image Enhancement Standalone Pricing Section */}
+          <motion.div
+            id="image-enhancement"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="max-w-5xl mx-auto mt-20 md:mt-28 scroll-mt-32"
+          >
+            <div className="text-center mb-10">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-noven-accent/10 text-noven-accent text-sm font-semibold mb-4">
+                <Camera size={16} />
+                Standalone Service
+              </div>
+              <h2 className={`font-header text-3xl sm:text-4xl md:text-5xl font-black uppercase mb-4 ${isDark ? 'text-white' : 'text-noven-dark'}`}>
+                Image Enhancement <span className="gradient-text">Pricing</span>
+              </h2>
+              <p className={`text-base md:text-lg max-w-2xl mx-auto ${isDark ? 'text-gray-400' : 'text-noven-gray'}`}>
+                Transform your phone photos into stunning 4K visuals. The more you order, the more you save!
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+              {imageEnhancementTiers.map((tier, index) => {
+                const isSelected = selectedImageTier === tier.id;
+                const isPopular = tier.popular;
+                const isBestValue = tier.bestValue;
+                
+                return (
+                  <motion.div
+                    key={tier.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.6 + index * 0.1 }}
+                    onClick={() => setSelectedImageTier(isSelected ? null : tier.id)}
+                    className={`rounded-2xl p-6 text-center relative transition-all cursor-pointer ${
+                      isSelected
+                        ? 'ring-2 ring-noven-blue ring-offset-2 ring-offset-transparent bg-noven-blue text-white'
+                        : isPopular
+                          ? isDark 
+                            ? 'bg-gradient-to-br from-noven-blue/20 to-noven-accent/10 border-2 border-noven-blue/50 hover:border-noven-blue' 
+                            : 'bg-gradient-to-br from-noven-blue/10 to-noven-accent/5 border-2 border-noven-blue/30 shadow-xl hover:border-noven-blue'
+                          : isBestValue
+                            ? isDark 
+                              ? 'bg-gradient-to-br from-noven-accent/20 to-noven-purple/10 border-2 border-noven-accent/50 hover:border-noven-accent' 
+                              : 'bg-gradient-to-br from-noven-accent/10 to-noven-purple/5 border-2 border-noven-accent/30 shadow-xl hover:border-noven-accent'
+                            : isDark 
+                              ? 'bg-white/5 border border-white/10 hover:border-noven-blue/50' 
+                              : 'bg-white border border-gray-200 shadow-lg hover:shadow-xl hover:border-noven-blue'
+                    }`}
+                  >
+                    {isPopular && !isSelected && (
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-gradient-to-r from-noven-blue to-noven-accent text-white text-xs font-bold rounded-full flex items-center gap-1">
+                        <Star size={10} fill="currentColor" /> POPULAR
+                      </div>
+                    )}
+                    {isBestValue && !isSelected && (
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-noven-accent text-white text-xs font-bold rounded-full whitespace-nowrap">
+                        BEST VALUE
+                      </div>
+                    )}
+                    {isSelected && (
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-white text-noven-blue text-xs font-bold rounded-full flex items-center gap-1">
+                        <Check size={10} /> SELECTED
+                      </div>
+                    )}
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4 ${
+                      isSelected
+                        ? 'bg-white/20'
+                        : isPopular
+                          ? 'bg-gradient-to-br from-noven-blue to-noven-accent'
+                          : isBestValue
+                            ? 'bg-noven-accent'
+                            : index === 1
+                              ? isDark ? 'bg-noven-blue/20' : 'bg-noven-blue/10'
+                              : isDark ? 'bg-white/10' : 'bg-gray-100'
+                    }`}>
+                      <Image size={24} className={isSelected || isPopular || isBestValue ? 'text-white' : index === 1 ? 'text-noven-blue' : isDark ? 'text-gray-300' : 'text-noven-gray'} />
+                    </div>
+                    <p className={`text-sm font-medium mb-2 ${
+                      isSelected ? 'text-white/80' : isPopular ? 'text-noven-blue' : isBestValue ? 'text-noven-accent' : isDark ? 'text-gray-400' : 'text-noven-gray'
+                    }`}>{tier.label}</p>
+                    <div className="flex items-baseline justify-center gap-1 mb-1">
+                      <span className={`text-4xl font-black ${
+                        isSelected ? 'text-white' : isPopular ? 'text-noven-blue' : isBestValue ? 'text-noven-accent' : isDark ? 'text-white' : 'text-noven-dark'
+                      }`}>${tier.price}</span>
+                      <span className={`text-sm ${isSelected ? 'text-white/60' : isDark ? 'text-gray-500' : 'text-noven-gray'}`}>/image</span>
+                    </div>
+                    {tier.savings && (
+                      <span className={`inline-block px-2 py-0.5 text-xs font-bold rounded-full mb-2 ${
+                        isSelected ? 'bg-white/20 text-white' : 'bg-green-500/20 text-green-500'
+                      }`}>{tier.savings}</span>
+                    )}
+                    {!tier.savings && <div className="h-5 mb-2" />}
+                    <p className={`text-xs ${isSelected ? 'text-white/60' : isDark ? 'text-gray-500' : 'text-noven-gray'}`}>{tier.description}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Features included */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1 }}
+              className={`mt-8 rounded-2xl p-6 ${isDark ? 'bg-white/5 border border-white/10' : 'bg-gray-50 border border-gray-100'}`}
+            >
+              <p className={`text-sm font-semibold mb-4 text-center ${isDark ? 'text-white' : 'text-noven-dark'}`}>
+                All tiers include:
+              </p>
+              <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
+                {['4K Resolution Output', '24-Hour Turnaround', 'Unlimited Revisions', 'Color Correction', 'Background Enhancement'].map((feature, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <Check size={14} className="text-noven-blue flex-shrink-0" />
+                    <span className={`text-sm ${isDark ? 'text-gray-300' : 'text-noven-dark'}`}>{feature}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.1 }}
+              className="text-center mt-8"
+            >
+              {selectedImageTier && (
+                <motion.p
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className={`mb-4 text-sm font-medium ${isDark ? 'text-noven-accent' : 'text-noven-blue'}`}
+                >
+                  ✓ Selected: {imageEnhancementTiers.find(t => t.id === selectedImageTier)?.label} at ${imageEnhancementTiers.find(t => t.id === selectedImageTier)?.price}/image
+                </motion.p>
+              )}
+              <motion.button
+                onClick={() => {
+                  const tier = imageEnhancementTiers.find(t => t.id === selectedImageTier);
+                  const params = new URLSearchParams();
+                  if (tier) {
+                    params.set('imagePackage', `${tier.label} - $${tier.price}/image`);
+                  }
+                  router.push(`/contact?${params.toString()}`);
+                }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                disabled={!selectedImageTier}
+                className={`inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-base sm:text-lg transition-all shadow-lg ${
+                  selectedImageTier
+                    ? isDark 
+                      ? 'bg-gradient-to-r from-noven-blue to-noven-accent text-white hover:shadow-xl hover:shadow-noven-blue/30' 
+                      : 'bg-noven-blue text-white hover:bg-noven-dark hover:shadow-xl'
+                    : isDark
+                      ? 'bg-white/10 text-gray-500 cursor-not-allowed'
+                      : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                }`}
+              >
+                {selectedImageTier ? 'Choose This Plan' : 'Select a Package Above'}
+                <ArrowRight size={18} />
+              </motion.button>
+              <p className={`mt-4 text-sm ${isDark ? 'text-gray-500' : 'text-noven-gray'}`}>
+                Bundle with a website package and get the $10/image rate on any quantity!
+              </p>
+            </motion.div>
+          </motion.div>
 
         </div>
       </main>

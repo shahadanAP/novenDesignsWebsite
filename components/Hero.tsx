@@ -143,7 +143,7 @@ const Hero: React.FC = () => {
             className="flex justify-center mb-16"
           >
             <motion.a
-              href="#contact"
+              href="/contact"
               whileHover={{ scale: 1.05, rotate: -2 }}
               whileTap={{ scale: 0.95 }}
               className="relative bg-noven-blue text-white px-8 sm:px-12 md:px-16 py-6 sm:py-8 md:py-10 rounded-2xl shadow-xl shadow-noven-blue/30"
@@ -204,7 +204,7 @@ const Hero: React.FC = () => {
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
           >
             <motion.a
-              href="#contact"
+              href="/contact"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className={`group relative overflow-hidden px-10 py-5 rounded-full font-bold text-lg flex items-center gap-3 transition-shadow ${
