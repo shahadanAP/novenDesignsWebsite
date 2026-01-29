@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
   const isValidCompany = company.length <= 100;
   const isValidBudget = ALLOWED_BUDGETS.has(budget);
   const isValidMessage = message.length <= 2000;
-  const hasValidServices = services.every((service) => ALLOWED_SERVICES.has(service));
+  const hasValidServices = services.every((service: string) => ALLOWED_SERVICES.has(service));
   const isValidImagePackage = ALLOWED_IMAGE_PACKAGES.has(imagePackage);
 
   if (
